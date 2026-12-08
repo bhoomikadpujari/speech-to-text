@@ -1,0 +1,18 @@
+
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Secret credentials
+.env
+.env.*
+
+# Allow example configuration
+!.env.example
+
+# Editor and temporary files
+.vscode/
+*.log
+.pytest_cache/
+.DS_Store

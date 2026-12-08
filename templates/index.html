@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech to Text Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 8px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            color: white;
+            font-size: 15px;
+        }
+
+        #startBtn {
+            background: #198754;
+        }
+
+        #stopBtn {
+            background: #dc3545;
+        }
+
+        #saveBtn {
+            background: #0d6efd;
+        }
+
+        #transcript {
+            width: 100%;
+            min-height: 180px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #status {
+            text-align: center;
+            color: #555;
+            margin: 15px;
+        }
+
+.history-item {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.history-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.history-meta {
+    color: #666;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #198754;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎤 Speech to Text</h1>
+
+    <p class="subtitle">
+        Real-Time Multilingual Transcription
+    </p>
+
+    <div class="controls">
+
+        <button id="startBtn" onclick="startRecording()">
+            Start Recording
+        </button>
+
+        <button id="stopBtn" onclick="stopRecording()" disabled>
+            Stop Recording
+        </button>
+
+    </div>
+
+    <p id="status">Ready to record</p>
+
+    <h3>Live Transcription</h3>
+
+    <textarea id="transcript"
+        placeholder="Your spoken words will appear here..."></textarea>
+
+    <div class="controls">
+
+        <button id="saveBtn" onclick="saveTranscript()">
+            Save Transcript
+        </button>
+
+    </div>
+
+<hr>
+
+<h2>Transcription History</h2>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <button onclick="loadHistory()" style="background:#555;">
+        Refresh History
+    </button>
+</div>
+
+<div id="historyList">
+    Loading transcription history...
+</div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
