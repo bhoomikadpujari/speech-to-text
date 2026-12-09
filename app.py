@@ -60,6 +60,37 @@ def transcribe(ws):
 
     async def run_live_session():
 
+        # Receive the selected language from the browser
+        initial_message = await asyncio.to_thread(ws.receive)
+
+        selected_language = "auto"
+
+        if initial_message:
+            try:
+                settings = json.loads(initial_message)
+
+                if settings.get("type") == "config":
+                    selected_language = settings.get(
+                        "language", "auto"
+                    )
+
+            except (json.JSONDecodeError, TypeError):
+                selected_language = "auto"
+
+        # Allow only languages supported by the dropdown
+        supported_languages = {
+            "en-US", "hi-IN", "kn-IN",
+            "te-IN", "ta-IN", "mr-IN"
+        }
+
+        if selected_language == "auto":
+            language_codes = []
+        elif selected_language in supported_languages:
+            language_codes = [selected_language]
+        else:
+            language_codes = []
+
+
         client = genai.Client(
             api_key=API_KEY,
             http_options={"api_version": "v1beta"}
@@ -68,7 +99,7 @@ def transcribe(ws):
         config = types.LiveConnectConfig(
             response_modalities=["TEXT"],
             input_audio_transcription=types.AudioTranscriptionConfig(
-                language_codes=[]
+                language_codes=language_codes
             )
         )
 
