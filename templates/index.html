@@ -102,7 +102,88 @@
 .delete-btn {
     background: #dc3545;
 }
+/* ===== Frontend Enhancement ===== */
 
+/* Consistent sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth interactions */
+button {
+    transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Improved transcription area */
+#transcript {
+    display: block;
+    resize: vertical;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+}
+
+/* Better history presentation */
+.history-item {
+    transition: box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    button {
+        max-width: 100%;
+        margin: 4px;
+    }
+
+    #transcript {
+        min-height: 160px;
+        font-size: 15px;
+    }
+
+    .history-item {
+        padding: 12px;
+    }
+}
     </style>
 </head>
 
@@ -115,6 +196,29 @@
     <p class="subtitle">
         Real-Time Multilingual Transcription
     </p>
+  
+<div class="language-control" style="text-align:center; margin:20px 0;">
+    <label for="languageSelect">
+        <strong>Choose Transcription Language:</strong>
+    </label>
+
+    <select id="languageSelect"
+        style="padding:10px; margin:10px; border-radius:7px;
+        border:1px solid #ccc; font-size:15px;">
+
+        <option value="auto" selected>
+            Automatic Detection
+        </option>
+
+        <option value="en-US">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="kn-IN">Kannada</option>
+        <option value="te-IN">Telugu</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="mr-IN">Marathi</option>
+
+    </select>
+</div>
 
     <div class="controls">
 

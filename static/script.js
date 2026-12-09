@@ -169,7 +169,15 @@ async function startRecording() {
         websocket = new WebSocket(
             `${protocol}//${location.host}/ws/transcribe`
         );
+websocket.addEventListener("open", () => {
+    const selectedLanguage =
+        document.getElementById("languageSelect").value;
 
+    websocket.send(JSON.stringify({
+        type: "config",
+        language: selectedLanguage
+    }));
+});
         websocket.binaryType = "arraybuffer";
         websocket.onmessage = handleGeminiMessage;
 
@@ -349,9 +357,11 @@ async function saveTranscript() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                text: text,
-                language: "Auto-detected / Multilingual"
-            })
+    text: text,
+    language: document.getElementById("languageSelect").value === "auto"
+        ? "Automatic Detection"
+        : document.getElementById("languageSelect").selectedOptions[0].text
+})
         });
 
         const data = await response.json();
