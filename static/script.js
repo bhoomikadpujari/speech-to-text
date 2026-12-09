@@ -333,7 +333,12 @@ async function stopRecording() {
 
 // SAVE - Store transcript in MySQL
 async function saveTranscript() {
+const transcript = document.getElementById("transcript").value.trim();
 
+if (!transcript) {
+    alert("Please record or enter some text before saving!");
+    return;
+}
     const text = transcriptBox.value.trim();
 
     if (!text) {
