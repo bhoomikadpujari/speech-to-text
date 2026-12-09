@@ -521,3 +521,17 @@ async function deleteTranscript(id) {
 
 // Load history when the dashboard opens
 loadHistory();
+function clearTranscript() {
+    const transcriptBox = document.getElementById("transcript");
+
+    if (transcriptBox.value.trim() === "") {
+        alert("There is no transcript to clear!");
+        return;
+    }
+
+    const confirmClear = confirm("Are you sure you want to clear the transcript?");
+
+    if (confirmClear) {
+        transcriptBox.value = "";
+    }
+}

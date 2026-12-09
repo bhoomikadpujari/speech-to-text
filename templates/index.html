@@ -102,7 +102,20 @@
 .delete-btn {
     background: #dc3545;
 }
+#clearBtn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
 
+#clearBtn:hover {
+    background-color: #1d4ed8;
+}
     </style>
 </head>
 
@@ -125,7 +138,9 @@
         <button id="stopBtn" onclick="stopRecording()" disabled>
             Stop Recording
         </button>
-
+<button id="clearBtn" onclick="clearTranscript()">
+    Clear Transcript
+</button>
     </div>
 
     <p id="status">Ready to record</p>
